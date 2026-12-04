@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kermes Defterim · Kermes sipariş, mutfak ve kasa uygulaması</title>
+<title>İmece · Kermes sipariş, mutfak ve kasa uygulaması</title>
 <meta name="description" content="Garson siparişi telefondan yazar, mutfak anında görür, kasa hesabı kapatır. Dernek, okul ve vakıf kermesleri için sipariş ve kasa uygulaması.">
 <meta name="theme-color" content="#184d43">
-<meta property="og:title" content="Kermes Defterim">
+<meta property="og:title" content="İmece">
 <meta property="og:description" content="Kermesin siparişi, mutfağı ve kasası tek uygulamada.">
 <meta property="og:image" content="https://kermesdefterim.com/img/paylas.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -249,7 +249,7 @@ footer a{color:var(--green);font-weight:600}
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#"><img class="brand-logo" src="/img/logo-acik.svg" alt="Kermes Defterim" width="837" height="100"></a>
+    <a class="brand" href="#"><img class="brand-logo" src="/img/logo-acik.svg" alt="İmece" width="384" height="100"></a>
     <ul class="menu">
       <li><a href="/nasil-calisir">Nasıl çalışır</a></li>
       <li><a href="#neler">Neler var</a></li>
@@ -351,7 +351,7 @@ footer a{color:var(--green);font-weight:600}
       <div class="panel ozellik"><span class="stat-icon">♧</span><div><h3>Masadan garson çağırma</h3><p>Misafir masadaki QR'ı okutur, "Garson çağır"a dokunur; çağrı garsonun ekranına düşer.</p></div></div>
       <div class="panel ozellik"><span class="stat-icon">▦</span><div><h3>Stok durumu</h3><p>Gözleme bitince "stokta yok" deyin, garson onu siparişe ekleyemez.</p></div></div>
       <div class="panel ozellik"><span class="stat-icon">◷</span><div><h3>Borç takibi</h3><p>"Sonra öderim" diyenin hesabı isimle kaydedilir, ödeyince kapanır.</p></div></div>
-      <div class="panel ozellik"><span class="stat-icon">◈</span><div><h3>Kermes sonu raporu</h3><p>Toplam satış, ürün ürün gelir ve giderler Excel dosyası olarak iner.</p></div></div>
+      <div class="panel ozellik"><span class="stat-icon">◈</span><div><h3>Etkinlik sonu raporu</h3><p>Toplam satış, ürün ürün gelir ve giderler Excel dosyası olarak iner.</p></div></div>
       <div class="panel ozellik"><span class="stat-icon">▤</span><div><h3>Ayrı tezgâhlar</h3><p>Mutfak, içecek ve tatlı tezgâhı yalnızca kendi fişlerini görür.</p></div></div>
       <div class="panel ozellik"><span class="stat-icon">₺</span><div><h3>Masasız hızlı satış</h3><p>Tezgâhtan alınan çay ya da paket kek kasadan doğrudan satılır.</p></div></div>
     </div>
@@ -376,7 +376,7 @@ footer a{color:var(--green);font-weight:600}
           <li>Tezgâh yazıcısından otomatik fiş</li>
           <li>Stok durumu ve "tükendi"</li>
           <li>Borç takibi</li>
-          <li>Satış raporu ve kermes sonu Excel'i</li>
+          <li>Satış raporu ve etkinlik sonu Excel'i</li>
           <li>Genel menü QR'ı</li>
         </ul>
         <div class="paket-btnlar">
@@ -431,7 +431,7 @@ footer a{color:var(--green);font-weight:600}
 <section class="bolum" id="indir">
   <div class="wrap">
     <div class="page-heading">
-      <div><h2>Uygulamayı indirin</h2><p>Hesabınız açılınca kermes kodunuz ve PIN'inizle girersiniz. Bütün cihazlar aynı bilgiyi görür.</p></div>
+      <div><h2>Uygulamayı indirin</h2><p>Hesabınız açılınca etkinlik kodunuz ve PIN'inizle girersiniz. Bütün cihazlar aynı bilgiyi görür.</p></div>
     </div>
     <div class="indir-grid">
       <div class="panel indir-kart ana">
@@ -486,7 +486,7 @@ footer a{color:var(--green);font-weight:600}
     <div class="hero-art">
       <div class="hero-copy">
         <h2>Kermesiniz ne zaman? Hesabınızı hemen açalım.</h2>
-        <p>Paketinizi seçin, WhatsApp'tan yazın; hesabınızı aynı gün açıp kermes kodunuzu gönderelim. İlk kermesiniz ücretsiz.</p>
+        <p>Paketinizi seçin, WhatsApp'tan yazın; hesabınızı aynı gün açıp etkinlik kodunuzu gönderelim. İlk kermesiniz ücretsiz.</p>
       </div>
       <div class="sag">
         <a class="btn on-green" data-wa href="#"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#1f9d55"><use href="#wa-ikon"/></svg>WhatsApp'tan yazın</a>
@@ -499,7 +499,7 @@ footer a{color:var(--green);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yil">2026</span> Kermes Defterim</span>
+    <span>© <span id="yil">2026</span> İmece</span>
     <a href="https://app.kermesdefterim.com">Uygulamaya giriş</a>
   </div>
 </footer>
@@ -517,10 +517,10 @@ const GITHUB_DEPO = 'youngmoon580-alt/kermes-uygulama';
 /* ================================================== */
 
 const indirAdresi = (dosya) => `https://github.com/${GITHUB_DEPO}/releases/latest/download/${dosya}`;
-document.querySelectorAll('[data-indir="apk"]').forEach(a => a.href = indirAdresi('Kermes-Defterim.apk'));
-document.querySelectorAll('[data-indir="exe"]').forEach(a => a.href = indirAdresi('Kermes-Defterim-Kurulum.exe'));
-const waMetin = encodeURIComponent('Merhaba, Kermes Defterim hakkında bilgi almak istiyorum.');
-document.querySelectorAll('[data-wa]').forEach(a => { const m = a.dataset.paket ? encodeURIComponent(`Merhaba, Kermes Defterim ${a.dataset.paket} paketi hakkında bilgi almak istiyorum.`) : waMetin; a.href = `https://wa.me/${WHATSAPP}?text=${m}`; a.target = '_blank'; a.rel = 'noopener'; });
+document.querySelectorAll('[data-indir="apk"]').forEach(a => a.href = indirAdresi('Imece.apk'));
+document.querySelectorAll('[data-indir="exe"]').forEach(a => a.href = indirAdresi('Imece-Kurulum.exe'));
+const waMetin = encodeURIComponent('Merhaba, İmece hakkında bilgi almak istiyorum.');
+document.querySelectorAll('[data-wa]').forEach(a => { const m = a.dataset.paket ? encodeURIComponent(`Merhaba, İmece ${a.dataset.paket} paketi hakkında bilgi almak istiyorum.`) : waMetin; a.href = `https://wa.me/${WHATSAPP}?text=${m}`; a.target = '_blank'; a.rel = 'noopener'; });
 document.getElementById('yil').textContent = new Date().getFullYear();
 
 /* canlı örnek: garson adet girer → gönder → mutfak fişi düşer → hazır */
