@@ -244,15 +244,25 @@ footer a{color:var(--green);font-weight:600}
   html{scroll-behavior:auto}
 }
 
-/* telefonda menü: açılır liste */
-.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--green);cursor:pointer;place-items:center;padding:0}
-.menu-btn svg{width:22px;height:22px}
+/* telefonda menü: yumuşak açılan, hafif saydam liste */
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.7);color:var(--green);cursor:pointer;place-items:center;padding:0}
+.menu-btn svg{width:22px;height:22px;overflow:visible}
+.menu-btn svg path{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.3,.7,.2,1),opacity .2s}
+.topbar.acik .menu-btn .l1{transform:translateY(5px) rotate(45deg)}
+.topbar.acik .menu-btn .l2{opacity:0}
+.topbar.acik .menu-btn .l3{transform:translateY(-5px) rotate(-45deg)}
 @media (max-width:980px){
   .menu-btn{display:grid}
-  .topbar .menu{display:none;position:absolute;left:0;right:0;top:72px;flex-direction:column;gap:2px;padding:8px 16px 14px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(20,60,40,.35)}
-  .topbar.acik .menu{display:flex}
-  .topbar .menu a{font-size:16px;padding:14px 12px}
+  .topbar{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .topbar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .topbar .menu{display:flex;position:absolute;left:12px;right:12px;top:80px;flex-direction:column;gap:2px;padding:8px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 22px 40px -22px rgba(20,60,40,.45);opacity:0;visibility:hidden;transform:translateY(-10px) scale(.98);transform-origin:top right;transition:opacity .26s ease,transform .3s cubic-bezier(.3,.7,.2,1),visibility 0s linear .3s}
+  .topbar.acik .menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .topbar .menu li{opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .3s cubic-bezier(.3,.7,.2,1)}
+  .topbar.acik .menu li{opacity:1;transform:none}
+  .topbar.acik .menu li:nth-child(1){transition-delay:.04s}.topbar.acik .menu li:nth-child(2){transition-delay:.08s}.topbar.acik .menu li:nth-child(3){transition-delay:.12s}.topbar.acik .menu li:nth-child(4){transition-delay:.16s}
+  .topbar .menu a{font-size:16px;padding:14px 14px;border-radius:12px}
 }
+@media (prefers-reduced-motion:reduce){.topbar .menu,.topbar .menu li,.menu-btn svg path{transition:none!important}}
 </style>
 </head>
 <body>
@@ -269,7 +279,7 @@ footer a{color:var(--green);font-weight:600}
     <div class="top-actions">
       <span class="sync-pill"><i class="sync-dot"></i>Bulutta, canlı eşitleme</span>
       <a class="btn wa" data-wa href="#iletisim"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-ikon"/></svg><span>WhatsApp'tan yaz</span></a>
-      <button class="menu-btn" type="button" aria-label="Menü" aria-expanded="false" aria-controls="ana-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="menu-btn" type="button" aria-label="Menü" aria-expanded="false" aria-controls="ana-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
