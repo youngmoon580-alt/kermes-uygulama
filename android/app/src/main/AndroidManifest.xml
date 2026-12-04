@@ -7,7 +7,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <application
         android:allowBackup="false"
-        android:label="Kermes Defterim"
+        android:label="İmece"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
@@ -29,7 +29,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Kermes sırasında garson çağrısı ve sipariş bildirimlerini anında almak için sunucuyu dinler" />
+                android:value="Etkinlik sırasında garson çağrısı ve sipariş bildirimlerini anında almak için sunucuyu dinler" />
         </service>
     </application>
 </manifest>

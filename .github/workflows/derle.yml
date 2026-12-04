@@ -26,7 +26,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: electron/dist/Kermes-Defterim-Kurulum.exe
+          path: electron/dist/Imece-Kurulum.exe
 
   android:
     runs-on: ubuntu-latest
@@ -50,11 +50,11 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
       - name: APK adını düzenle
-        run: cp android/app/build/outputs/apk/release/app-release.apk Kermes-Defterim.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk Imece.apk
       - uses: actions/upload-artifact@v4
         with:
           name: android
-          path: Kermes-Defterim.apk
+          path: Imece.apk
 
   yayinla:
     needs: [windows, android]
@@ -68,7 +68,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('indir-{0}', github.run_number) }}
-          name: Kermes Defterim ${{ github.ref_type == 'tag' && github.ref_name || format('#{0}', github.run_number) }}
+          name: İmece ${{ github.ref_type == 'tag' && github.ref_name || format('#{0}', github.run_number) }}
           files: |
-            out/Kermes-Defterim-Kurulum.exe
-            out/Kermes-Defterim.apk
+            out/Imece-Kurulum.exe
+            out/Imece.apk

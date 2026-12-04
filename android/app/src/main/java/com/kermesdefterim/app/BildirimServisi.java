@@ -79,7 +79,7 @@ public class BildirimServisi extends Service {
             calisiyor = true;
             PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
             kilit = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "KermesDefterim:bildirim");
-            kilit.acquire(14L * 60 * 60 * 1000); // en fazla 14 saat (bir kermes günü)
+            kilit.acquire(14L * 60 * 60 * 1000); // en fazla 14 saat (bir etkinlik günü)
             is = new Thread(this::dinle, "bildirim-dinle");
             is.start();
         }
@@ -91,7 +91,7 @@ public class BildirimServisi extends Service {
         PendingIntent kapat = PendingIntent.getService(this, 1, new Intent(this, BildirimServisi.class).setAction(KAPAT), PendingIntent.FLAG_IMMUTABLE);
         return new Notification.Builder(this, KANAL_DURUM)
             .setSmallIcon(R.drawable.ic_bildirim)
-            .setContentTitle("Kermes Defterim bildirimleri açık")
+            .setContentTitle("İmece bildirimleri açık")
             .setContentText(kullanici.isEmpty() ? "Çağrı ve siparişler telefona gelecek." : kullanici + " için çağrı ve siparişler telefona gelecek.")
             .setContentIntent(ac)
             .setOngoing(true)
@@ -126,7 +126,7 @@ public class BildirimServisi extends Service {
                 if (seq >= 0 && olaylar != null && !MainActivity.ekranda) {
                     for (int i = 0; i < olaylar.length(); i++) {
                         JSONObject o = olaylar.getJSONObject(i);
-                        goster(o.optString("title", "Kermes Defterim"), o.optString("body", ""), o.optString("tag", "olay"));
+                        goster(o.optString("title", "İmece"), o.optString("body", ""), o.optString("tag", "olay"));
                     }
                 }
                 seq = j.optLong("seq", 0);

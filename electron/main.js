@@ -26,7 +26,7 @@ function createWindow() {
     minWidth: 420,
     minHeight: 600,
     backgroundColor: '#184d43',
-    title: 'Kermes Defterim',
+    title: 'İmece',
     icon: path.join(__dirname, 'build', 'icon.ico'),
     autoHideMenuBar: true,
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, preload: path.join(__dirname, 'preload.js') }
@@ -62,7 +62,7 @@ ipcMain.handle('pdf-yazdir', async (event, ad) => {
   try { host = new URL(event.senderFrame.url).hostname; } catch (e) {}
   if (host !== HOST) return { ok: false };
   const data = await event.sender.printToPDF({ printBackground: true, preferCSSPageSize: true });
-  const temiz = String(ad || 'Kermes Defterim').replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) || 'Kermes Defterim';
+  const temiz = String(ad || 'İmece').replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) || 'İmece';
   const dosya = path.join(app.getPath('temp'), `${temiz} ${Date.now()}.pdf`);
   await fs.promises.writeFile(dosya, data);
   const hata = await shell.openPath(dosya);

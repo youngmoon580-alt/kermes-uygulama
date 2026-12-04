@@ -1,10 +1,10 @@
 {
-  "name": "kermes-defterim",
-  "productName": "Kermes Defterim",
+  "name": "imece",
+  "productName": "İmece",
   "version": "1.0.1",
-  "description": "Kermes Defterim masaüstü uygulaması",
+  "description": "İmece masaüstü uygulaması",
   "main": "main.js",
-  "author": "Kermes Defterim",
+  "author": "İmece",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
@@ -17,8 +17,8 @@
   },
   "build": {
     "appId": "com.kermesdefterim.desktop",
-    "productName": "Kermes Defterim",
-    "artifactName": "Kermes-Defterim-Kurulum.${ext}",
+    "productName": "İmece",
+    "artifactName": "Imece-Kurulum.${ext}",
     "directories": { "output": "dist", "buildResources": "build" },
     "files": ["main.js", "preload.js", "package.json"],
     "win": {
@@ -31,7 +31,7 @@
       "runAfterFinish": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Kermes Defterim"
+      "shortcutName": "İmece"
     }
   }
 }
